@@ -1,0 +1,170 @@
+
+/* General Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+
+/* Navbar */
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.nav-link {
+    margin: 0 10px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important;
+}
+
+
+/* Hero Section */
+
+.hero-section {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=1600")
+        center/cover no-repeat;
+
+    min-height: 75vh;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* Page Header */
+
+.page-header {
+    background:
+        linear-gradient(
+            rgba(0, 35, 80, 0.85),
+            rgba(0, 35, 80, 0.85)
+        ),
+        url("https://images.unsplash.com/photo-1562774053-701939374585?w=1400")
+        center/cover no-repeat;
+
+    padding: 90px 0;
+}
+
+
+/* Course Cards */
+
+.course-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+}
+
+.course-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.course-placeholder {
+    height: 220px;
+    background: #e8f0fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    color: #0d6efd;
+}
+
+
+/* Facilities */
+
+.facility-card {
+    border: none;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+
+/* Contact */
+
+.contact-icon {
+    font-size: 30px;
+    color: #0d6efd;
+}
+
+
+/* Call to Action */
+
+.cta-section {
+    background: linear-gradient(120deg, #0d6efd, #084298);
+}
+
+
+/* Footer */
+
+.footer-link {
+    display: inline-block;
+    color: #adb5bd;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+
+/* Buttons */
+
+.btn {
+    border-radius: 6px;
+    padding: 10px 20px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: 65vh;
+        text-align: center;
+        padding: 50px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 35px;
+    }
+
+    .page-header {
+        padding: 60px 0;
+    }
+
+}

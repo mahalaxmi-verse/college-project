@@ -1,0 +1,344 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | ABC College{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-7">
+
+                <span class="badge bg-warning text-dark mb-3 p-2">
+                    Welcome to ABC College
+                </span>
+
+                <h1 class="display-3 fw-bold text-white">
+                    Build Your Future With Quality Education
+                </h1>
+
+                <p class="lead text-white mt-3">
+                    Discover your potential, develop your skills
+                    and achieve your dreams with our experienced
+                    faculty and modern learning environment.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="{% url 'courses' %}"
+                       class="btn btn-primary btn-lg me-2">
+                        Explore Courses
+                    </a>
+
+                    <a href="{% url 'contact' %}"
+                       class="btn btn-outline-light btn-lg">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About Section -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 mb-4">
+
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900"
+                     class="img-fluid rounded shadow"
+                     alt="College campus">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="text-primary fw-bold">
+                    ABOUT OUR COLLEGE
+                </span>
+
+                <h2 class="fw-bold mt-2">
+                    Welcome to ABC College
+                </h2>
+
+                <p class="text-muted mt-3">
+                    ABC College is committed to providing excellent
+                    education and creating future leaders. We focus
+                    on academic excellence, practical knowledge,
+                    creativity and personal development.
+                </p>
+
+                <p class="text-muted">
+                    Our institution provides modern classrooms,
+                    experienced faculty, laboratories and a
+                    supportive learning environment.
+                </p>
+
+                <a href="{% url 'contact' %}"
+                   class="btn btn-primary mt-2">
+                    Know More
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Statistics Section -->
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-md-3 col-6 mb-3">
+
+                <h2 class="text-primary fw-bold">25+</h2>
+
+                <p class="text-muted">Years of Excellence</p>
+
+            </div>
+
+            <div class="col-md-3 col-6 mb-3">
+
+                <h2 class="text-primary fw-bold">5000+</h2>
+
+                <p class="text-muted">Students</p>
+
+            </div>
+
+            <div class="col-md-3 col-6 mb-3">
+
+                <h2 class="text-primary fw-bold">50+</h2>
+
+                <p class="text-muted">Expert Faculty</p>
+
+            </div>
+
+            <div class="col-md-3 col-6 mb-3">
+
+                <h2 class="text-primary fw-bold">15+</h2>
+
+                <p class="text-muted">Courses</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Facilities Section -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-primary fw-bold">
+                OUR FACILITIES
+            </span>
+
+            <h2 class="fw-bold">
+                Why Choose Our College?
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card facility-card text-center p-4 h-100">
+
+                    <i class="bi bi-book-half display-4 text-primary"></i>
+
+                    <h4 class="mt-3">Modern Library</h4>
+
+                    <p class="text-muted">
+                        Access books, journals and digital learning resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card facility-card text-center p-4 h-100">
+
+                    <i class="bi bi-pc-display display-4 text-primary"></i>
+
+                    <h4 class="mt-3">Computer Labs</h4>
+
+                    <p class="text-muted">
+                        Learn with modern computers and advanced technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card facility-card text-center p-4 h-100">
+
+                    <i class="bi bi-people display-4 text-primary"></i>
+
+                    <h4 class="mt-3">Expert Faculty</h4>
+
+                    <p class="text-muted">
+                        Learn from experienced and supportive teachers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Popular Courses -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-primary fw-bold">
+                OUR PROGRAMS
+            </span>
+
+            <h2 class="fw-bold">
+                Popular Courses
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for course in courses %}
+
+            <div class="col-md-4">
+
+                <div class="card course-card h-100 shadow-sm">
+
+                    {% if course.image %}
+
+                    <img src="{{ course.image }}"
+                         class="card-img-top"
+                         alt="{{ course.name }}">
+
+                    {% else %}
+
+                    <div class="course-placeholder">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+                            {{ course.name }}
+                        </h5>
+
+                        <p class="text-muted">
+                            {{ course.description|truncatewords:15 }}
+                        </p>
+
+                        <a href="{% url 'courses' %}"
+                           class="btn btn-outline-primary">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+
+                <p class="text-muted">
+                    Courses will be added soon.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="{% url 'courses' %}"
+               class="btn btn-primary">
+                View All Courses
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Admission CTA -->
+
+<section class="cta-section py-5 text-center text-white">
+
+    <div class="container">
+
+        <h2 class="fw-bold">
+            Start Your Educational Journey Today!
+        </h2>
+
+        <p>
+            Join ABC College and take the first step towards success.
+        </p>
+
+        <a href="{% url 'contact' %}"
+           class="btn btn-warning btn-lg mt-3">
+            Enquire Now
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

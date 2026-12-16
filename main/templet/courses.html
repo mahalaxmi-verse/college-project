@@ -1,0 +1,123 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Courses | ABC College{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+
+<section class="page-header text-center text-white">
+
+    <div class="container">
+
+        <h1 class="display-4 fw-bold">
+            Our Courses
+        </h1>
+
+        <p class="lead">
+            Explore our academic programs and choose your future.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Course List -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Explore Our Programs
+            </h2>
+
+            <p class="text-muted">
+                We provide quality education in various disciplines.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for course in courses %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card course-card shadow-sm h-100">
+
+                    {% if course.image %}
+
+                    <img src="{{ course.image }}"
+                         class="card-img-top"
+                         alt="{{ course.name }}">
+
+                    {% else %}
+
+                    <div class="course-placeholder">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h4 class="fw-bold">
+                            {{ course.name }}
+                        </h4>
+
+                        <p class="text-muted">
+                            {{ course.description }}
+                        </p>
+
+                        <hr>
+
+                        <p>
+                            <i class="bi bi-clock text-primary"></i>
+                            <strong>Duration:</strong>
+                            {{ course.duration }}
+                        </p>
+
+                        <p>
+                            <i class="bi bi-currency-rupee text-primary"></i>
+                            <strong>Fees:</strong>
+                            ₹{{ course.fees }}
+                        </p>
+
+                        <a href="{% url 'contact' %}"
+                           class="btn btn-primary w-100">
+                            Enquire Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+
+                <div class="alert alert-info">
+
+                    No courses available at the moment.
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

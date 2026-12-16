@@ -1,0 +1,221 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact | ABC College{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+
+<section class="page-header text-center text-white">
+
+    <div class="container">
+
+        <h1 class="display-4 fw-bold">
+            Contact Us
+        </h1>
+
+        <p class="lead">
+            We would love to hear from you.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Section -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-5">
+
+            <!-- Contact Details -->
+
+            <div class="col-lg-5">
+
+                <h2 class="fw-bold mb-4">
+                    Get In Touch
+                </h2>
+
+                <p class="text-muted">
+                    Have questions about admissions or courses?
+                    Contact our college team.
+                </p>
+
+
+                <div class="d-flex mt-4">
+
+                    <i class="bi bi-geo-alt-fill contact-icon"></i>
+
+                    <div class="ms-3">
+
+                        <h5>Our Address</h5>
+
+                        <p class="text-muted">
+                            Bengaluru, Karnataka, India
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex mt-4">
+
+                    <i class="bi bi-telephone-fill contact-icon"></i>
+
+                    <div class="ms-3">
+
+                        <h5>Phone Number</h5>
+
+                        <p class="text-muted">
+                            +91 9876543210
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex mt-4">
+
+                    <i class="bi bi-envelope-fill contact-icon"></i>
+
+                    <div class="ms-3">
+
+                        <h5>Email Address</h5>
+
+                        <p class="text-muted">
+                            info@abccollege.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+
+            <div class="col-lg-7">
+
+                <div class="card shadow-sm border-0 p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Send Us a Message
+                    </h3>
+
+
+                    <!-- Django Messages -->
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+                                {{ message }}
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert">
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Your Name
+                            </label>
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Enter your name"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Subject
+                            </label>
+
+                            <input type="text"
+                                   name="subject"
+                                   class="form-control"
+                                   placeholder="Enter subject"
+                                   maxlength="200"
+                                   required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Message
+                            </label>
+
+                            <textarea name="message"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Write your message"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+
+                            <i class="bi bi-send"></i>
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
